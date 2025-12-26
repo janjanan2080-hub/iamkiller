@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>killer - IT Expert Portfolio</title>
+<h1 style="color: white; text-shadow: 2px 2px 15px rgba(0,0,0,0.5); font-size: 40px;">
+    I am a <span id="changing-text" style="color: gold; border-right: 3px solid gold; padding-right: 5px;"></span>
+</h1>
+
+<script>
+    const textElement = document.getElementById("changing-text");
+    const phrases = ["Web Developer", "Graphic Designer", "IT Specialist", "Problem Solver"];
+    let i = 0;
+    let j = 0;
+    let isDeleting = false;
+
+    function type() {
+        const currentPhrase = phrases[i];
+        if (isDeleting) {
+            textElement.textContent = currentPhrase.substring(0, j - 1);
+            j--;
+        } else {
+            textElement.textContent = currentPhrase.substring(0, j + 1);
+            j++;
+        }
+
+        if (!isDeleting && j === currentPhrase.length) {
+            isDeleting = true;
+            setTimeout(type, 2000); // Rukne ka time
+        } else if (isDeleting && j === 0) {
+            isDeleting = false;
+            i = (i + 1) % phrases.length;
+            setTimeout(type, 500);
+        } else {
+            setTimeout(type, isDeleting ? 100 : 200);
+        }
+    }
+    type();
+</script>
+    <style>
+.music-player {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ffcc;
+    padding: 15px;
+    border-radius: 50px;
+    box-shadow: 0 0 15px #00ffcc;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+}
+.glow-card:hover {
+    transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+    box-shadow: 0 0 30px #00ffcc;
+    border-color: #00ffcc;
+}
+
+.card-content h2 {
+    color: #00ffcc;
+    margin-top: 50px;
+    text-shadow: 0 0 10px #00ffcc;
+}
+
+.neon-line {
+    width: 100%;
+    height: 3px;
+    background: #00ffcc;
+    position: absolute;
+    bottom: 0;
+    box-shadow: 0 0 15px #00ffcc;
+}
+.glow-card {
+    width: 300px;
+    height: 180px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: 0.5s;
+    cursor: pointer;
+}
+#matrixCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Ye sab ke peeche rahega */
+    background: black;
+}
+.skills-divider {
+    color: gold;
+    font-weight: bold;
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+.killer-shayari-card {
+    width: 85%;
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: #111; /* Shuru mein black */
+    border: 3px solid gold;
+    color: white;
+    transition: all 0.5s ease; /* Rang badalne ka smooth effect */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#mainShayari {
+    font-size: 22px;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+    line-height: 1.5;
+}
+
+.magic-btn {
+    margin-top: 15px;
+    background: white;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.digital-clock {
+    background: rgba(0, 0, 0, 0.5);
+    color: #00ffcc; /* Neon Cyan color */
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-top: 10px;
+    border: 1px solid #00ffcc;
+    box-shadow: 0 0 10px #00ffcc;
+}
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid gold;
+    padding: 10px 15px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 0 15px gold;
+    z-index: 9999;
+}
+
+.music-info {
+    width: 120px;
+    color: white;
+    font-size: 12px;
+}
+
+.controls button {
+    background: gold;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.controls button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px white;
+}
+/* Default Colors (Light Mode) */
+:root {
+    --bg-color: #f0f2f5;
+    --text-color: #111;
+    --card-bg: #ffffff;
+}
+
+/* Dark Mode Colors */
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --card-bg: #1e1e1e;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: 0.5s; /* Is se rang aram se badlenge, jhatka nahi lagega */
+}
+
+.skill-box, .ff-card {
+    background: var(--card-bg);
+}
+
+/* Theme Button Style */
+.theme-switch {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 25px;
+    background: gold;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+}/* Default Colors (Light Mode) */
+:root {
+    --bg-color: #f0f2f5;
+    --text-color: #111;
+    --card-bg: #ffffff;
+}
+
+/* Dark Mode Colors */
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --card-bg: #1e1e1e;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: 0.5s; /* Is se rang aram se badlenge, jhatka nahi lagega */
+}
+
+.skill-box, .ff-card {
+    background: var(--card-bg);
+}
+
+/* Theme Button Style */
+.theme-switch {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 25px;
+    background: gold;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+/* Skills Section Styles */
+.skill-box:nth-child(1) { border-left: 10px solid #e34c26; color: #e34c26; } /* HTML (Orange) */
+.skill-box:nth-child(2) { border-left: 10px solid #31a8ff; color: #31a8ff; } /* Photoshop (Blue) */
+.skill-box:nth-child(3) { border-left: 10px solid #217346; color: #217346; } /* Excel (Green) */
+.skill-box:nth-child(4) { border-left: 10px solid #2b579a; color: #2b579a; } /* Word (Dark Blue) */
+.skill-box:nth-child(5) { border-left: 10px solid #632a7e; color: #632a7e; } /* InPage (Purple) */
+</div>
+.skill-btn:nth-child(1) { border-left: 10px solid #e34c26; }
+.skill-btn:nth-child(2) { border-left: 10px solid #31a8ff; }
+.skill-btn:nth-child(3) { border-left: 10px solid #217346; }
+.skill-btn:nth-child(4) { border-left: 10px solid #2b579a; }
+.skill-btn:nth-child(5) { border-left: 10px solid #632a7e; }
+.skill-box {
+    transition: transform 0.3s; /* Mouse le jane par thora hilega */
+    cursor: pointer;
+}
+
+.skill-box:hover {
+    transform: scale(1.1); /* Zoom effect */
+    background-color: #f0f0f0;
+}
+        body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    /* Live Moving Background */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    min-height: 100vh;
+}
+
+/* Background hilne ki animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+        .header { background: #333; color: white; padding: 20px; }
+         .profile-img { 
+    width: 350px;       /* Size thoda aur bara kiya hai taake face saaf dikhe */
+    height: auto;       /* Height ko auto rakha hai taake photo kharab na ho */
+    object-fit: cover; 
+    border-radius: 15px; 
+    border: 4px solid #333; /* Dark border jo header se match karega */
+    display: block;
+    margin: 20px auto; 
+    background-color: transparent; /* White background khatam karne ke liye */
+}
+        .skills-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 20px; }
+        /* Skill Boxes ko bada aur 3D banayein */
+/* Skill Boxes ko bada aur 3D banayein */
+.skill-box {/* Skill Boxes ko wapis sahi size mein layein */
+.skill-box {
+    background: white;
+    width: 150px;           /* Chaurai fix */
+    height: 50px;           /* Oonchai fix (Is se lambay boxes khatam ho jayenge) */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    vertical-align: top;    /* Boxes ko ek line mein rakhne ke liye */
+}
+
+/* Certificate Card ko sahi 3D look dein */
+.certificate-card {
+    background: white;
+    width: 320px;
+    margin: 30px auto;      /* Center mein rakhne ke liye */
+    padding: 20px;
+    border-radius: 20px;
+    border: 3px solid gold;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    display: block;         /* Isay skills se alag line mein rakhne ke liye */
+    transition: 0.3s;
+}
+
+/* Hover Effect jo pehle miss ho gaya tha */
+.certificate-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(255,215,0,0.3);
+}
+
+.stars {
+    color: gold;
+    font-size: 20px;
+}
+    background: rgba(255, 255, 255, 0.9); /* Halka transparent white */
+    width: 160px;
+    height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 15px;
+    /* Ultra 3D Shadow Effect */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15), inset 0 -5px 0 rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    vertical-align: top;
+}
+
+/* Hover karne par zabardast bounce effect */
+.skill-box:hover {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.25);
+    background: #ffffff;
+}
+        h2 { color: #333; }
+/* Glassmorphism Navigation Bar Style */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.05); /* Halka sa transparent */
+    backdrop-filter: blur(15px); /* Peeche ka Matrix blur dikhega */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 10px 30px;
+    position: sticky; /* Ye screen ke upar chipka rahega */
+    top: 10px;
+    z-index: 2000;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    display: flex;
+    justify-content: space-around;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* Nav bar ke andar ke links ka style */
+.glass-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: sans-serif;
+    transition: 0.3s;
+}
+
+.glass-nav a:hover {
+    color: gold; /* Mouse le jane par rang badlega */
+}
+.social-sidebar {
+    position: fixed;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    z-index: 4000;
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.7);
+    margin: 10px 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    border: 2px solid gold;
+    transition: 0.4s;
+}
+
+/* Hover Effects */
+.social-icon:hover {
+    transform: scale(1.3) translateX(10px);
+    box-shadow: 0 0 20px gold;
+}
+.profile-card {
+    margin-top: 50px; /* Is se photo niche chali jayegi */
+    text-align: center;
+}
+.skills-container { 
+    width: 80%; 
+    max-width: 400px; 
+    margin: 30px auto; 
+    color: white; 
+    font-family: sans-serif;
+}
+.skill-box { margin-bottom: 20px; text-align: left; }
+.bar { 
+    background: rgba(255,255,255,0.1); 
+    height: 12px; 
+    border-radius: 10px; 
+    margin-top: 8px; 
+    overflow: hidden;
+    border: 1px solid rgba(0, 255, 204, 0.3);
+}
+.progress { 
+    background: linear-gradient(90deg, #00ffcc, gold); 
+    height: 100%; 
+    border-radius: 10px; 
+    box-shadow: 0 0 15px #00ffcc;
+}
+.contact-card-heavy {
+    position: relative;
+    width: 350px;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(0, 20, 20, 0.8); /* Dark Cyber Background */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 204, 0.2);
+    border-radius: 20px;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.1);
+}
+
+/* Moving Neon Line Effect */
+.neon-line {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, #00ffcc, transparent);
+    animation: scan-line 3s linear infinite;
+}
+
+@keyframes scan-line {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.input-group {
+    position: relative;
+    margin: 25px 0;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #555;
+    color: #00ffcc;
+    padding: 10px 0;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group label {
+    position: absolute;
+    top: 10px; left: 0;
+    color: #555;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+/* Floating Label Effect */
+.input-group input:focus ~ label, 
+.input-group input:valid ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:valid ~ label {
+    top: -15px;
+    font-size: 12px;
+    color: gold;
+}
+
+.glow-button {
+    background: transparent;
+    border: 2px solid gold;
+    color: gold;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.glow-button:hover {
+    background: gold;
+    color: black;
+    box-shadow: 0 0 20px gold;
+    transform: scale(1.1);
+}
+.visualizer { display: flex; justify-content: center; align-items: flex-end; height: 30px; gap: 3px; }
+.line { width: 5px; background: #00ffcc; animation: wave 1s infinite alternate; }
+@keyframes wave {
+    0% { height: 5px; }
+    100% { height: 30px; }
+}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+.glitch-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: #fff;
+    text-shadow: 2px 2px #ff00c1, -2px -2px #00fff9;
+    animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 2px #ff00c1, -2px -2px #00fff9; }
+    25% { text-shadow: -2px 2px #ff00c1, 2px -2px #00fff9; }
+    50% { text-shadow: 2px -2px #ff00c1, -2px 2px #00fff9; }
+    100% { text-shadow: 2px 2px #ff00c1, -2px -2px #00fff9; }
+}
+.profile-card:hover {
+    filter: drop-shadow(0 0 15px #00ffcc);
+    transform: scale(1.05);
+}
+
+.profile-card::after {
+    content: '101010';
+    position: absolute;
+    font-size: 10px;
+    color: #00ffcc;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.profile-card:hover::after {
+    opacity: 1;
+    animation: particles 0.8s infinite;
+}
+
+@keyframes particles {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-50px); opacity: 0; }
+}
+    </style>
+</head>
+<body>
+<nav class="glass-nav">
+    <a href="#home">HOME</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#contact">CONTACT</a>
+</nav>
+<div class="social-sidebar">
+    <a href="https://www.facebook.com/Asmajan Hussain" target="_blank" class="social-icon">FB</a>
+    
+    <a href="https://www.instagram.com/ghous7392" target="_blank" class="social-icon">INST</a>
+    
+    <a href="https://www.tiktok.com/@singelboy5640" target="_blank" class="social-icon">TK</a>
+</div>
+<canvas id="matrixCanvas"></canvas>
+<button class="theme-switch" onclick="toggleTheme()" id="themeBtn">🌞</button>
+<button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+        style="position: fixed; bottom: 20px; right: 20px; padding: 10px 15px; background: gold; border: none; border-radius: 50%; cursor: pointer; font-size: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 100;">
+    ⬆️
+</button>
+<div class="header">
+    <h1 class="glitch-text">KILLER Is Back 🤬🖕</h1>
+<h2 id="ai-welcome" style="color: gold; text-align: center; text-shadow: 0 0 15px gold; font-family: sans-serif;">
+    Loading killer's Message...
+</h2>
+<div id="killer-clock" class="digital-clock">
+    <span id="date"></span> | <span id="time"></span>
+</div>
+    <p>Web Developer | Graphic Designer | IT Specialist</p>
+</div>
+<div class="profile-card">
+    <img src="WhatsApp Image 2025-12-23 at 1.30.30 PM.jpeg" alt="">
+</div>
+<div class="skills-container">
+    <div class="skill-box">
+        <span>Web Development</span>
+        <div class="bar"><div class="progress" style="width: 95%;"></div></div>
+    </div>
+    <div class="skill-box">
+        <span>Graphic Design</span>
+        <div class="bar"><div class="progress" style="width: 85%;"></div></div>
+    </div>
+    <div class="skill-box">
+        <span>IT Specialist</span>
+        <div class="bar"><div class="progress" style="width: 90%;"></div></div>
+    </div>
+</div>
+<div class="glow-card">
+    <div class="card-content">
+        <h2>killer ELITE</h2>
+        <p>Verified IT Solution Specialist</p>
+        <div class="neon-line"></div>
+    </div>
+</div>
+<h2>My Professional Skills</h2>
+<div class="skills-divider">✨ My Attitude ✨</div>
+
+<div class="killer-shayari-card" id="shayariBox">
+    <p id="mainShayari">"Sher apna rasta khud banate hain, hum killer hain dunya ko jhukate hain!" 🦁</p>
+    <button class="magic-btn" onclick="changeDhamaka()">Tabdeel Karein ✨</button>
+</div>
+<div class="skills-container">
+    <div class="skill-box"><b>HTML/CSS</b></div>
+    <div class="skill-box"><b>Photoshop</b></div>
+    <div class="skill-box"><b>MS Excel</b></div>
+    <div class="skill-box"><b>MS Word</b></div>
+    <div class="skill-box"><b>InPage Urdu</b></div>
+<div class="contact-card-heavy">
+    <div class="neon-line"></div>
+    <h3>📩 SEND MISSION BRIEF</h3>
+    <div class="input-group">
+        <input type="text" required>
+        <label>Your Name</label>
+    </div>
+    <div class="input-group">
+        <textarea required rows="3"></textarea>
+        <label>Mission Details...</label>
+    </div>
+    <button class="glow-button">INITIALIZE SEND</button>
+</div>
+<div class="certificate-section" style="margin-top: 50px;">
+    <h2 style="color: white; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">My Achievements 🏆</h2>
+    
+    <div class="skill-box" style="width: 300px; height: auto; padding: 20px; border: 2px solid gold;">
+        <span style="font-size: 40px;">📜</span>
+        <h3 style="margin: 10px 0;">Web Development</h3>
+        <p style="font-size: 12px; color: #555;">Certified by killer IT Solutions</p>
+        <p style="color: gold; font-weight: bold;">Verified Expert ★★★★★</p>
+    </div>
+</div>
+   <div style="margin-top: 50px; text-align: center; width: 100%;">
+    <a href="https://wa.me/92 3132793283" 
+       style="background-color: #25D366; 
+              color: white; 
+              padding: 15px 40px; 
+              text-decoration: none; 
+              border-radius: 50px; 
+              font-weight: bold; 
+              font-size: 20px; 
+              display: inline-block;
+              box-shadow: 0px 10px 20px rgba(37, 211, 102, 0.4);
+              transition: 0.3s;">
+       Contact Me on WhatsApp 💬
+    </a>
+<div style="margin-top: 20px; text-align: center;">
+    <a href="https://www.facebook.com/Asmajan Hussain" target="_blank" 
+       style="background-color: #1877F2; color: white; padding: 10px 20px; text-decoration: none; border-radius: 30px; font-weight: bold; margin: 10px; display: inline-block; box-shadow: 0 5px 15px rgba(24, 119, 242, 0.4); transition: 0.3s;">
+       Facebook 🔵
+    </a>
+
+    <a href="https://www.instagram.com/ghous7392" target="_blank" 
+       style="background-color: #E4405F; color: white; padding: 10px 20px; text-decoration: none; border-radius: 30px; font-weight: bold; margin: 10px; display: inline-block; box-shadow: 0 5px 15px rgba(228, 64, 95, 0.4); transition: 0.3s;">
+       Instagram 📸
+    </a>
+<a href="https://www.tiktok.com/@singelboy5640" target="_blank" 
+   style="background-color: #000000; 
+          color: white; 
+          padding: 10px 20px; 
+          text-decoration: none; 
+          border-radius: 30px; 
+          font-weight: bold; 
+          margin: 10px; 
+          display: inline-block; 
+          box-shadow: 0 5px 15px rgba(255, 0, 80, 0.4); 
+          border: 1px solid #00f2ea;
+          transition: 0.3s;">
+   TikTok 🎵
+</a>
+</div>
+</div>
+</div>
+<div class="music-player">
+    <div class="music-info">
+        <span class="music-icon">🎵</span>
+        <marquee behavior="scroll" direction="left">Playing: killer's Favorite Track</marquee>
+    </div>
+    <div class="controls">
+        <button onclick="playMusic()" id="playBtn">▶️ Play</button>
+        <button onclick="pauseMusic()" id="pauseBtn">⏸️ Pause</button>
+    </div>
+    <audio id="myAudio" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+</div>
+<div class="visualizer">
+    <div class="line"></div><div class="line"></div><div class="line"></div>
+    <div class="line"></div><div class="line"></div>
+</div>
+<footer>
+    <p>&copy; 2025 killer Ki Dunya - All Rights Reserved</p>
+</footer>
+<script>
+const dhamakaList = [
+    { text: "Sher apna rasta khud banate hain, hum killer hain dunya ko jhukate hain! 🦁", color: "#ff416c" },
+    { text: "Log dunya ko dekhte hain, hum dunya ko dikhate hain! 😎", color: "#4776E6" },
+    { text: "Waqt ke sath sab badalte hain, par killer hamesha killer rehta hai! 👑", color: "#8E2DE2" },
+    { text: "Hum wo hain jahan khare hote hain, line wahan se shuru hoti hai! 🔥", color: "#F7971E" }
+];
+
+let index = 0;
+
+function changeDhamaka() {
+    index = (index + 1) % dhamakaList.length;
+    let box = document.getElementById('shayariBox');
+    let text = document.getElementById('mainShayari');
+    
+    // Text aur Box ka color tabdeel ho raha hai
+    text.innerHTML = `"${dhamakaList[index].text}"`;
+    box.style.backgroundColor = dhamakaList[index].color;
+    box.style.borderColor = "white";
+}
+function updateClock() {
+    const now = new Date();
+    
+    // Date nikalne ke liye
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const dateStr = now.toLocaleDateString('en-US', options);
+    
+    // Time nikalne ke liye
+    const timeStr = now.toLocaleTimeString();
+    
+    document.getElementById('date').innerHTML = dateStr;
+    document.getElementById('time').innerHTML = timeStr;
+}
+
+// Har 1 second (1000ms) baad function chalayein
+setInterval(updateClock, 1000);
+
+// Pehli baar foran chalane ke liye
+updateClock();
+var x = document.getElementById("myAudio"); 
+
+function playMusic() { 
+  x.play(); 
+  document.querySelector('.music-icon').style.animation = "spin 2s linear infinite";
+} 
+
+function pauseMusic() { 
+  x.pause(); 
+  document.querySelector('.music-icon').style.animation = "none";
+}
+
+// Icon ko ghumane ki animation
+const style = document.createElement('style');
+style.innerHTML = `@keyframes spin { 100% { transform: rotate(360deg); } }`;
+document.head.appendChild(style);
+function toggleTheme() {
+    const body = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    
+    if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        btn.innerHTML = '🌞'; // Suraj (Light)
+    } else {
+        body.setAttribute('data-theme', 'dark');
+        btn.innerHTML = '🌙'; // Chand (Dark)
+    }
+}
+document.addEventListener('mousemove', function(e) {
+    let star = document.createElement('div');
+    star.innerHTML = '✨';
+    star.style.position = 'fixed';
+    star.style.left = e.clientX + 'px';
+    star.style.top = e.clientY + 'px';
+    star.style.fontSize = '20px';
+    star.style.pointerEvents = 'none';
+    star.style.transition = '0.8s';
+    document.body.appendChild(star);
+
+    setTimeout(() => {
+        star.style.opacity = '0';
+        star.style.transform = 'translateY(50px) scale(0)';
+    }, 100);
+
+    setTimeout(() => { star.remove(); }, 800);
+});
+const canvas = document.getElementById('matrixCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "killer10101010ITSPECIALIST";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#0F0"; // Green Code
+    ctx.font = fontSize + "px arial";
+
+    drops.forEach((y, i) => {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, y * fontSize);
+        if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+    });
+}
+setInterval(drawMatrix, 33);const hours = new Date().getHours();
+let msg = "";
+
+if (hours < 12) msg = "☀️ Good Morning killer!";
+else if (hours < 18) msg = "😎 Good Afternoon killer!";
+else msg = "🌙 Good Night killer!";
+
+// Seedha id ko pakar kar text badal dein
+document.getElementById('ai-welcome').innerHTML = msg
+const inputs = document.querySelectorAll('input, textarea');
+const typeSound = new Audio('https://www.soundjay.com/communication/typewriter-key-1.mp3');
+
+inputs.forEach(input => {
+    input.addEventListener('keydown', () => {
+        typeSound.currentTime = 0;
+        typeSound.play();
+    });
+});;
+</script>
+<footer style="text-align: center; padding: 20px; color: gold; font-family: sans-serif; border-top: 1px solid rgba(255,215,0,0.3); margin-top: 50px;">
+    <p>© 2025 | Designed with ❤️ by <b>tan IT Specialist</b></p>
+</footer>
+<script type="text/javascript">
+var sc_project=12900000; // Ye demo ID hai
+var sc_invisible=0; 
+var sc_security="abcdef12"; 
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+</body>
+</html>
